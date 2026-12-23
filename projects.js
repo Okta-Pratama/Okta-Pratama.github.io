@@ -26,6 +26,16 @@ const projectsData = [
     "repoUrl": ""
   },
   {
+    "title": "Lazy Breaker",
+    "subtitle": "Beat Procrastination, Earn Your Free Time",
+    "description": "A productivity app for Android, Windows, and web that combines schedules, task boards, focus timers, and reading. The more productive you are, the more leisure time you earn.",
+    "category": ["app", "web", "project"],
+    "image": "",
+    "tech": ["React", "TypeScript", "Tauri", "Capacitor", "Supabase"],
+    "liveUrl": "https://lazy-breaker.vercel.app",
+    "repoUrl": ""
+  },
+  {
     "title": "Command Protocol",
     "subtitle": "2D Game with Command Protocol Mechanics",
     "description": "Coming soon.",
