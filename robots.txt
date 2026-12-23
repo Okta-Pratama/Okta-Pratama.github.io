@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /unavailable.html
 
-Sitemap: https://okta-pratama.github.io/sitemap.xml
+Sitemap: https://oktapratama.my.id/sitemap.xml
 
