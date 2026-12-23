@@ -16,55 +16,14 @@
  */
 const projectsData = [
   {
-    "title": "InsBook",
-    "subtitle": "Read, Highlight, and Summarize Anywhere",
-    "description": "TODO: describe InsBook in 1–2 sentences (what it does and who it is for).",
-    "category": ["web", "project"],
-    "image": "https://ik.imagekit.io/rxvi2ripqh/Insbook.jpg",
-    "tech": ["React", "TypeScript", "Supabase", "PostgreSQL", "CSS"],
-    "liveUrl": "https://insbook.vercel.app/",
-    "repoUrl": "TODO: https://github.com/Okta-Pratama/..."
-  },
-  {
-    "title": "AMP",
-    "subtitle": "Smart Medical Analysis via Classification Algorithms",
-    "description": "TODO: describe AMP in 1–2 sentences (what it predicts and how).",
-    "category": ["web", "app", "project"],
-    "image": "https://ik.imagekit.io/rxvi2ripqh/AMP.jpg",
-    "tech": ["Python", "Streamlit"],
-    "liveUrl": "https://amp-heart.streamlit.app/",
-    "repoUrl": "TODO: https://github.com/Okta-Pratama/..."
-  },
-  {
-    "title": "K3 SR",
-    "subtitle": "Safety & Compliance",
-    "description": "A school project I built to learn web development.",
-    "category": ["web", "learn"],
-    "image": "https://ik.imagekit.io/rxvi2ripqh/192.168.100.7_3000_index.html.png",
-    "tech": ["HTML", "JavaScript", "Webpack", "Bootstrap", "Sass"],
-    "liveUrl": "https://k3-sumber-rezeky.vercel.app",
-    "repoUrl": "TODO: https://github.com/Okta-Pratama/..."
-  },
-  {
-    "title": "Monika Eight",
-    "subtitle": "Simple Game with Statistics Questions",
-    "description": "A game built for a client's rather unusual request.",
-    "category": ["games", "web"],
-    "image": "https://ik.imagekit.io/rxvi2ripqh/moeg.jpg",
-    "tech": ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP"],
-    "liveUrl": "https://monopoli-eight.vercel.app/",
-    "repoUrl": "TODO: https://github.com/Okta-Pratama/..."
-  },
-  
-  {
-    "title": "OPStore",
-    "subtitle": "Bookkeeping and Inventory Management",
-    "description": "A simple web application to help manage a business.",
-    "category": ["web"],
-    "image": "https://ik.imagekit.io/rxvi2ripqh/ops-diamond.vercel.app_login.png",
-    "tech": ["HTML", "JavaScript", "Supabase", "PostgreSQL", "CSS"],
-    "liveUrl": "https://diamondgroup-store.vercel.app/",
-    "repoUrl": "TODO: https://github.com/Okta-Pratama/..."
+    "title": "Fastune Studio",
+    "subtitle": "Desktop Digital Audio Workstation",
+    "description": "A desktop app for making music: record and edit audio, write MIDI with built-in instruments, add effects, mix, and export to WAV or MP3.",
+    "category": ["app", "project"],
+    "image": "",
+    "tech": ["Tauri", "React", "TypeScript", "Rust"],
+    "liveUrl": "https://fastune.my.id",
+    "repoUrl": ""
   },
   {
     "title": "Command Protocol",

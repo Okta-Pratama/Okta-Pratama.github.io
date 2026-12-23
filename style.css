@@ -722,6 +722,7 @@ img {
 .sponsor-logo:hover i.devicon-sass-original { color: #CC6699; }
 .sponsor-logo:hover i.devicon-nodejs-plain { color: #339933; }
 .sponsor-logo:hover i.devicon-typescript-plain { color: #3178C6; }
+.sponsor-logo:hover i.devicon-tauri-plain { color: #24C8DB; }
 .sponsor-logo:hover i.devicon-python-plain { color: #3776AB; }
 .sponsor-logo:hover i.devicon-nextjs-plain { color: #000000; }
 .sponsor-logo:hover i.devicon-unity-plain { color: #000000; }
