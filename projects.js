@@ -32,7 +32,7 @@ const projectsData = [
     "category": ["app", "web", "project"],
     "image": "",
     "tech": ["React", "TypeScript", "Tauri", "Capacitor", "Supabase"],
-    "liveUrl": "https://lazy-breaker.vercel.app",
+    "liveUrl": "https://lazybreaker.my.id",
     "repoUrl": ""
   },
   {
