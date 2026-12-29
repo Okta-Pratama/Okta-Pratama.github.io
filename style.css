@@ -490,6 +490,35 @@ button {
   color: var(--muted);
 }
 
+/* ---------- Where I Work ---------- */
+.work-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.work-role,
+.work-text,
+.work-status {
+  margin: 0;
+}
+
+.work-role {
+  color: var(--muted);
+}
+
+.work-status {
+  margin-top: 0.75rem;
+  color: var(--text);
+}
+
+.work-status a {
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- Projects ---------- */
 .projects {
   padding: var(--section) 0;
