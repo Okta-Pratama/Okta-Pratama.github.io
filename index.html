@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Primary Meta Tags -->
-  <title>Okta Pratama | Web Developer (Laravel, PHP, JavaScript)</title>
-  <meta name="title" content="Okta Pratama | Web Developer (Laravel, PHP, JavaScript)">
-  <meta name="description" content="Portfolio of Okta Pratama, a web developer from Probolinggo, Indonesia, building clean, fast, and accessible websites with Laravel, PHP, and JavaScript. Available for remote part-time and freelance work.">
-  <meta name="keywords" content="Okta Pratama, Web Developer, Website Developer, Laravel Developer, PHP Developer, JavaScript, Web Developer Indonesia, Freelance Web Developer, Remote Web Developer, Portfolio Web Developer, Probolinggo">
+  <title>Okta Pratama | Web, Mobile &amp; Desktop Developer</title>
+  <meta name="title" content="Okta Pratama | Web, Mobile &amp; Desktop Developer">
+  <meta name="description" content="Portfolio of Okta Pratama, a developer from Probolinggo, Indonesia, building websites, Android apps, and desktop apps with Laravel, React, TypeScript, and Tauri. Available for remote part-time and freelance work.">
+  <meta name="keywords" content="Okta Pratama, Web Developer, Website Developer, Laravel Developer, PHP Developer, JavaScript, Web Developer Indonesia, Freelance Web Developer, Mobile App Developer, Android Developer, Desktop App Developer, React, TypeScript, Tauri, Remote Web Developer, Portfolio Web Developer, Probolinggo">
   <meta name="author" content="Okta Pratama">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://oktapratama.my.id/">
@@ -19,8 +19,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oktapratama.my.id/">
-  <meta property="og:title" content="Okta Pratama | Web Developer (Laravel, PHP, JavaScript)">
-  <meta property="og:description" content="Portfolio of Okta Pratama, a web developer from Probolinggo, Indonesia, building clean, fast, and accessible websites with Laravel, PHP, and JavaScript. Available for remote part-time and freelance work.">
+  <meta property="og:title" content="Okta Pratama | Web, Mobile &amp; Desktop Developer">
+  <meta property="og:description" content="Portfolio of Okta Pratama, a developer from Probolinggo, Indonesia, building websites, Android apps, and desktop apps with Laravel, React, TypeScript, and Tauri. Available for remote part-time and freelance work.">
   <meta property="og:site_name" content="Okta Pratama">
   <meta property="og:locale" content="en_US">
   <!-- TODO: create og-image.png (1200×630 px) in the repo root, then replace OPB.png
@@ -34,8 +34,8 @@
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://oktapratama.my.id/">
-  <meta property="twitter:title" content="Okta Pratama | Web Developer (Laravel, PHP, JavaScript)">
-  <meta property="twitter:description" content="Portfolio of Okta Pratama, a web developer from Probolinggo, Indonesia, building clean, fast, and accessible websites with Laravel, PHP, and JavaScript. Available for remote part-time and freelance work.">
+  <meta property="twitter:title" content="Okta Pratama | Web, Mobile &amp; Desktop Developer">
+  <meta property="twitter:description" content="Portfolio of Okta Pratama, a developer from Probolinggo, Indonesia, building websites, Android apps, and desktop apps with Laravel, React, TypeScript, and Tauri. Available for remote part-time and freelance work.">
   <meta property="twitter:image" content="https://oktapratama.my.id/OPB.png">
 
   <!-- JSON-LD Structured Data (keep name, role and location in sync with config.js) -->
@@ -44,11 +44,8 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Okta Pratama",
-    "jobTitle": "Web Developer",
+    "jobTitle": "Web, Mobile & Desktop Developer",
     "url": "https://oktapratama.my.id/",
-    "sameAs": [
-      "https://github.com/Okta-Pratama"
-    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Probolinggo",
@@ -59,7 +56,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -71,75 +68,53 @@
 </head>
 
 <body>
-  <header class="site-header">
-        <div class="container container-head">
-          <div class="branding">
-            <img id="brandLogo" class="brand-logo" src="OPB.png" alt="Okta Pratama logo" width="44" height="44" decoding="async">
-            <div class="brand-name">Okta Pratama</div>
-          </div>
+  <header class="site-header" id="site-header">
+        <div class="branding">
+          <img id="brandLogo" class="brand-logo" src="OPB.png" alt="Okta Pratama logo" width="32" height="32" decoding="async">
+          <div class="brand-name">Okta Pratama</div>
+        </div>
 
-          <nav class="main-nav" aria-label="Primary navigation">
-            <div class="list-menu" id="list-menu">
-              <a class="menu" href="#hero">About</a>
-              <a class="menu" href="#skills">Stack</a>
-              <a class="menu" href="#projects">Projects</a>
-              <a class="menu" href="#footer">Contact</a>
-              <span class="underline"></span>
-            </div>
-          </nav>
-
-          <div class="header-actions d-flex align-items-center">
-            <div class="time-location mr-3">
-              <div class="location" data-config-text="location">Probolinggo, Indonesia</div>
-              <div class="time" id="time" hidden></div>
-            </div>
-            <button type="button" id="theme-toggle" class="theme-toggle mr-3" aria-label="Toggle dark mode" aria-pressed="false">
-              <i class="fa fa-moon-o" id="theme-icon" aria-hidden="true"></i>
-            </button>
-            <div class="header-controls">
-              <button type="button" id="hamburger" class="hamburger" aria-label="Toggle menu" aria-controls="list-menu" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-              </button>
-            </div>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <div class="list-menu" id="list-menu">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <a class="menu" href="#hero">About</a>
+            <a class="menu" href="#skills">Stack</a>
+            <a class="menu" href="#projects">Projects</a>
+            <a class="menu" href="#footer">Contact</a>
           </div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <i class="fa fa-moon-o" id="theme-icon" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="hamburger" class="hamburger" aria-label="Toggle menu" aria-controls="list-menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
         </div>
       </header>
 
       <main id="main">
         <section class="hero-section" id="hero">
-          <div id="particles-js" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;"></div>
-          <div class="greeting-wrap" data-aos="fade-in" data-aos-duration="1000" style="position: relative; z-index: 1;">
-            <!-- The single <h1> is the first marquee item. script.js appends a decorative
-                 aria-hidden copy for the seamless loop, so the raw HTML (what Google reads)
-                 contains the greeting only once. -->
-            <div class="greeting-track" id="greeting-track">
-              <h1 class="greeting-item">Hello — I'm <span class="accent">Okta Pratama</span></h1>
-            </div>
-          </div>
-          <div class="container container-hero" style="position: relative; z-index: 1;">
-            <div class="hero-left" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-              <p class="lead">I build clean, fast, and accessible websites and web apps with Laravel, PHP, and JavaScript, with attention to usability and detail.</p>
+          <div class="container">
+            <h1 class="greeting-item">Hello — I'm <span class="accent">Okta Pratama</span></h1>
+            <div class="hero-details">
               <div class="meta">
-                <span class="role" data-config-text="role">Web & App Developer</span>
+                <span class="role" data-config-text="role">Web, Mobile &amp; Desktop Developer</span>
                 <span class="sep hide-mobile" aria-hidden="true">•</span>
                 <span class="location-sm block-mobile" data-config-text="location">Probolinggo, Indonesia</span>
               </div>
-              <p class="availability">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-config-text="availability">Available for remote part-time &amp; freelance work</span>
-              </p>
-
+              <p class="lead">I build clean, fast, and accessible websites, Android apps, and desktop apps with Laravel, React, TypeScript, and Tauri, with attention to usability and detail.</p>
             </div>
           </div>
         </section>
 
         <section class="skills" id="skills">
           <div class="container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Tech Stack</h2>
-            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600" style="margin-bottom: 1rem;">
-              <div class="sponsor-grid sponsor-grid-sm">
+            <h2 class="section-title">Tech Stack</h2>
+            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600">
+              <div class="sponsor-grid">
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-html5-plain"></i><span>HTML5</span></div>
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-css3-plain"></i><span>CSS3</span></div>
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-javascript-plain"></i><span>JavaScript</span></div>
@@ -163,9 +138,9 @@
               </div>
             </div>
 
-            <h3 style="text-align: center; margin: 1rem 0 1.5rem; font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 1px;">On Progress Mastering</h3>
-            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600" style="margin-bottom: 0; padding-top: 0;">
-              <div class="sponsor-grid sponsor-grid-sm">
+            <h3 class="stack-subtitle">On Progress Mastering</h3>
+            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600">
+              <div class="sponsor-grid sponsor-grid-progress">
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-python-plain"></i><span>Python</span></div>
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-nextjs-plain"></i><span>Next.js</span></div>
                 <div class="sponsor-logo"><i aria-hidden="true" class="devicon-unity-plain"></i><span>Unity</span></div>
@@ -174,21 +149,31 @@
             </div>
           </div>
         </section>
-        <section class="services" id="services" style="padding: 6rem 0;">
+        <section class="services" id="services">
           <div class="container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">What I Do</h2>
+            <h2 class="section-title">What I Do</h2>
             <div class="services-grid" data-aos="fade-up" data-aos-duration="800">
-              <div class="service-card glass-bento">
+              <div class="service-card">
                 <div class="service-icon" aria-hidden="true"><i class="devicon-html5-plain"></i></div>
                 <h3 class="service-title">Web Development</h3>
                 <p class="service-desc">Building responsive, dynamic, and interactive web applications using HTML, CSS, JavaScript, PHP, and Laravel.</p>
               </div>
-              <div class="service-card glass-bento">
+              <div class="service-card">
+                <div class="service-icon" aria-hidden="true"><i class="devicon-android-plain"></i></div>
+                <h3 class="service-title">Mobile App Development</h3>
+                <p class="service-desc">Building Android apps, from interface to installable APK, using React, TypeScript, and Capacitor.</p>
+              </div>
+              <div class="service-card">
+                <div class="service-icon" aria-hidden="true"><i class="devicon-tauri-plain"></i></div>
+                <h3 class="service-title">Desktop App Development</h3>
+                <p class="service-desc">Building lightweight desktop apps for Windows using Tauri, React, TypeScript, and Rust.</p>
+              </div>
+              <div class="service-card">
                 <div class="service-icon" aria-hidden="true"><i class="devicon-figma-plain"></i></div>
                 <h3 class="service-title">UI/UX & Game Art</h3>
                 <p class="service-desc">Crafting beautiful, intuitive designs and game art to ensure a seamless and engaging user experience.</p>
               </div>
-              <div class="service-card glass-bento">
+              <div class="service-card">
                 <div class="service-icon" aria-hidden="true"><i class="devicon-postgresql-plain"></i></div>
                 <h3 class="service-title">Database Management</h3>
                 <p class="service-desc">Designing and managing scalable database architecture using PostgreSQL, MySQL, and Supabase for robust backend solutions.</p>
@@ -200,7 +185,7 @@
         <section class="projects" id="projects">
           <div class="container">
             <h2 class="section-title">Featured Work</h2>
-            <div class="project-filters" role="group" aria-label="Filter projects by category" data-aos="fade-up" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+            <div class="project-filters" role="group" aria-label="Filter projects by category" data-aos="fade-up">
               <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">App</button>
               <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
@@ -210,9 +195,9 @@
             </div>
             <div class="projects-grid" id="projects-container">
             </div>
-            <noscript><p class="lead">Please enable JavaScript to see my projects, or visit my GitHub profile.</p></noscript>
-            <div id="show-more-container" hidden style="text-align: center; margin-top: 3rem;">
-              <button type="button" id="show-more-btn" class="bento-text-link" style="margin: 0 auto; padding: 0.75rem 2rem; border-radius: 100px; font-weight: 600; cursor: pointer; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; transition: all 0.3s ease;">Show More</button>
+            <noscript><p class="lead">Please enable JavaScript to see my projects.</p></noscript>
+            <div id="show-more-container" class="show-more" hidden>
+              <button type="button" id="show-more-btn" class="show-more-btn">Show More</button>
             </div>
           </div>
         </section>
@@ -220,35 +205,56 @@
 
       </main>
 
-      <footer class="footer-modern" id="footer" style="padding: 6rem 0 3rem; position: relative;">
+      <footer class="footer-modern" id="footer">
         <div class="container">
-          <div class="footer-content" data-aos="fade-up" data-aos-duration="800" style="text-align: center; max-width: 600px; margin: 0 auto;">
+          <div class="footer-content" data-aos="fade-up" data-aos-duration="800">
             <h2 class="footer-heading">Let's work together.</h2>
-            <p class="footer-sub">I'm always open to discussing web development projects, creative ideas, or opportunities to be part of your vision.</p>
-            
-
+            <div class="footer-contact">
+              <p class="footer-sub">I'm always open to discussing web, mobile, and desktop projects, creative ideas, or opportunities to be part of your vision.</p>
+              <div class="footer-email">
+                <a href="mailto:oktxip@gmail.com" data-config-link="email" class="email-link"><span data-config-text="email">oktxip@gmail.com</span></a>
+                <button type="button" id="copy-email" class="copy-btn" hidden><span aria-live="polite">Copy</span><span class="sr-only"> email address</span></button>
+              </div>
+            </div>
+            <!-- Shown once orderEndpoint is set in config.js; messages arrive in Telegram -->
+            <form class="order-form" id="order-form" hidden>
+              <div class="field">
+                <label for="order-name">Name</label>
+                <input id="order-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="order-contact">Email or phone number</label>
+                <input id="order-contact" name="contact" type="text" maxlength="120" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="order-message">What do you need?</label>
+                <textarea id="order-message" name="message" rows="4" maxlength="2000" required></textarea>
+              </div>
+              <!-- Honeypot for bots -->
+              <div class="order-trap" aria-hidden="true">
+                <label for="order-website">Website</label>
+                <input id="order-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button type="submit" class="copy-btn">Send message</button>
+              <p class="order-status" role="status"></p>
+            </form>
+            <!-- URLs come from config.js; a link stays hidden until its URL is set -->
             <div class="footer-links">
-              <a href="mailto:oktxip@gmail.com" data-config-link="email" class="footer-pill">
-                <i class="fa fa-envelope" aria-hidden="true"></i> Email Me
+              <a data-config-link="linkedin" hidden target="_blank" rel="noopener noreferrer" class="footer-link">
+                <span>LinkedIn</span><span class="footer-link-arrow" aria-hidden="true">↗</span>
               </a>
-              <a data-config-link="whatsapp" hidden target="_blank" rel="noopener noreferrer" class="footer-pill">
-                <i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp
-              </a>
-              <a data-config-link="cvUrl" hidden download class="footer-pill">
-                <i class="fa fa-download" aria-hidden="true"></i> Download CV
-              </a>
-              <!-- URLs come from config.js; a button stays hidden until its URL is set -->
-              <a data-config-link="github" hidden target="_blank" rel="noopener noreferrer" class="footer-pill">
-                <i class="fa fa-github" aria-hidden="true"></i> GitHub
-              </a>
-              <a data-config-link="linkedin" hidden target="_blank" rel="noopener noreferrer" class="footer-pill">
-                <i class="fa fa-linkedin" aria-hidden="true"></i> LinkedIn
+              <a data-config-link="cvUrl" hidden download class="footer-link">
+                <span>Download CV</span><span class="footer-link-arrow" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
-          
-          <div class="footer-bottom" style="text-align: center; margin-top: 5rem; border-top: 1px solid rgba(15,23,42,0.05); padding-top: 2rem;">
-            <div class="copyright" style="color: var(--muted); font-size: 0.85rem;">© <span id="year">2024</span> Okta Pratama. All rights reserved.</div>
+
+          <div class="footer-bottom">
+            <div class="copyright">© <span id="year">2024</span> Okta Pratama. All rights reserved.</div>
+            <div class="time-location">
+              <span class="location" data-config-text="location">Probolinggo, Indonesia</span>
+              <span class="time" id="time" hidden></span>
+            </div>
           </div>
         </div>
       </footer>
@@ -256,7 +262,6 @@
       
 
       <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
       <script src="config.js"></script>
       <script src="projects.js"></script>

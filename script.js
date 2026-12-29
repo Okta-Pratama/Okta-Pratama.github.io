@@ -14,16 +14,12 @@ function configHref(key) {
   if (!isSet(value)) return null;
   switch (key) {
     case "email": return `mailto:${value}`;
-    case "whatsapp": {
-      const digits = value.replace(/\D/g, "");
-      return digits ? `https://wa.me/${digits}` : null;
-    }
     default: return value;
   }
 }
 
 // Fill text from config:   <span data-config-text="location">fallback</span>
-// Wire links from config:  <a data-config-link="github" hidden>…</a>
+// Wire links from config:  <a data-config-link="linkedin" hidden>…</a>
 // Links stay hidden when their config value is empty or a TODO.
 function applyConfig() {
   document.querySelectorAll("[data-config-text]").forEach(el => {
@@ -49,15 +45,20 @@ function applyConfig() {
     }
   });
 
-  // "Email Me" also copies the address, for visitors without a mail app
-  const emailLink = document.querySelector('[data-config-link="email"]');
-  if (emailLink && isSet(config.email)) {
-    emailLink.addEventListener("click", () => {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(config.email)
-          .then(() => alert(`Email address copied to clipboard: ${config.email}`))
-          .catch(() => {});
-      }
+  // Copy button next to the email address, for visitors without a mail app
+  const copyBtn = document.getElementById("copy-email");
+  if (copyBtn && isSet(config.email) && navigator.clipboard) {
+    const label = copyBtn.querySelector("span");
+    let resetTimer;
+    copyBtn.hidden = false;
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(config.email)
+        .then(() => { label.textContent = "Copied"; })
+        .catch(() => { label.textContent = "Failed"; })
+        .finally(() => {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => { label.textContent = "Copy"; }, 2000);
+        });
     });
   }
 }
@@ -69,19 +70,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Greeting marquee: add one decorative copy of the <h1> for a seamless loop.
-  // Skipped when the visitor prefers reduced motion (the heading is then static).
-  const greetingTrack = document.getElementById("greeting-track");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (greetingTrack && !prefersReducedMotion) {
-    const heading = greetingTrack.querySelector("h1");
-    const copy = document.createElement("span");
-    copy.className = "greeting-item";
-    copy.setAttribute("aria-hidden", "true");
-    copy.innerHTML = heading.innerHTML;
-    greetingTrack.appendChild(copy);
-    greetingTrack.classList.add("is-animated");
+  // Order form: posts to the function that forwards messages to Telegram
+  const orderForm = document.getElementById("order-form");
+  if (orderForm && isSet(config.orderEndpoint)) {
+    const submitBtn = orderForm.querySelector('[type="submit"]');
+    const status = orderForm.querySelector(".order-status");
+    orderForm.hidden = false;
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const res = await fetch(config.orderEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(orderForm))),
+          signal: AbortSignal.timeout(20000)
+        });
+        if (res.ok) {
+          orderForm.reset();
+          status.textContent = "Message sent. Thank you, I'll get back to you.";
+        } else if (res.status === 429) {
+          status.textContent = "Too many messages in a short time. Please try again later or email me.";
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch (err) {
+        // The typed text stays in the form
+        status.textContent = `Your message wasn't sent. Please try again or email ${config.email}.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send message";
+      }
+    });
   }
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Local clock in MY timezone (not the visitor's), e.g. "14:05 WIB (GMT+7)".
   // The element is hidden in the HTML, so nothing shows if JavaScript is off.
@@ -108,21 +134,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const hamburger = document.getElementById("hamburger");
   const listMenu = document.getElementById("list-menu");
+  const siteHeader = document.getElementById("site-header");
   // Mobile menu toggle
   function closeMenu() {
     hamburger && hamburger.classList.remove('active');
     hamburger && hamburger.setAttribute('aria-expanded','false');
     listMenu && listMenu.classList.remove('active');
+    siteHeader && siteHeader.classList.remove('is-open');
   }
 
   hamburger && hamburger.addEventListener('click', (e) => {
     const active = hamburger.classList.toggle('active');
     hamburger.setAttribute('aria-expanded', String(active));
     if (listMenu) listMenu.classList.toggle('active', active);
+    if (siteHeader) siteHeader.classList.toggle('is-open', active);
   });
 
   document.addEventListener('click', (e) => {
-    if (hamburger && listMenu && !hamburger.contains(e.target) && !listMenu.contains(e.target)) closeMenu();
+    if (siteHeader && !siteHeader.contains(e.target)) closeMenu();
   });
 
   // Close the mobile menu with Escape and return focus to the toggle
@@ -141,36 +170,57 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = document.querySelector(link.getAttribute('href'));
       if (target) target.scrollIntoView({behavior: prefersReducedMotion ? 'auto' : 'smooth'});
       closeMenu();
+      // A mouse click should not leave a focus ring behind; keyboard users keep theirs
+      if (e.detail > 0) link.blur();
     });
   });
 
-  // section observer for desktop underline (if underline exists)
-  const underline = document.querySelector('.underline');
-  const sections = document.querySelectorAll('section, footer');
-  if (sections.length && underline) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const desktopLink = document.querySelector(`.list-menu .menu[href="#${entry.target.id}"]`);
-          document.querySelectorAll('.list-menu .menu').forEach(l=>l.classList.remove('active'));
-          if (desktopLink) {
-            desktopLink.classList.add('active');
-            const { offsetLeft, offsetWidth } = desktopLink;
-            underline.style.left = offsetLeft + 'px';
-            underline.style.width = offsetWidth + 'px';
-          } else {
-            underline.style.width = '0';
-          }
+  // Header: full bar at the top, pill after scrolling; the indicator follows the current section
+  const indicator = document.querySelector('.nav-indicator');
+  const sections = [...document.querySelectorAll('section[id], footer[id]')];
+  if (siteHeader && indicator && sections.length) {
+    const updateHeader = () => {
+      siteHeader.classList.toggle('is-compact', window.scrollY > 40);
+
+      const line = window.innerHeight * 0.45;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sections[sections.length - 1]
+        : sections.filter(s => s.getBoundingClientRect().top <= line).pop() || sections[0];
+
+      let activeLink = null;
+      menuLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${current.id}`;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+          activeLink = link;
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
         }
       });
-    },{threshold:0.35});
-    sections.forEach(s=>observer.observe(s));
-    const firstActive = document.querySelector('.list-menu .menu.active') || document.querySelector('.list-menu .menu');
-    if (firstActive) {
-      const { offsetLeft, offsetWidth } = firstActive;
-      underline.style.left = offsetLeft + 'px';
-      underline.style.width = offsetWidth + 'px';
-    }
+
+      // Sections without a menu link (What I Do) simply hide the indicator
+      indicator.style.opacity = activeLink ? '1' : '0';
+      if (activeLink) {
+        indicator.style.left = `${activeLink.offsetLeft}px`;
+        indicator.style.width = `${activeLink.offsetWidth}px`;
+      }
+    };
+
+    let queued = false;
+    const queueUpdate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        updateHeader();
+      });
+    };
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    if (document.fonts) document.fonts.ready.then(updateHeader);
+    updateHeader();
   }
 
   // Dark Mode Toggle
@@ -374,51 +424,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyFilter();
   }
-
-  // Init Particles.js (skipped when the visitor prefers reduced motion)
-  if (typeof particlesJS !== 'undefined' && !prefersReducedMotion) {
-    particlesJS('particles-js', {
-      "particles": {
-        "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
-        "color": { "value": "#6b7280" },
-        "shape": { "type": "circle" },
-        "opacity": { "value": 0.3, "random": false },
-        "size": { "value": 3, "random": true },
-        "line_linked": {
-          "enable": true,
-          "distance": 150,
-          "color": "#6b7280",
-          "opacity": 0.2,
-          "width": 1
-        },
-        "move": {
-          "enable": true,
-          "speed": 1.5,
-          "direction": "none",
-          "random": false,
-          "straight": false,
-          "out_mode": "out",
-          "bounce": false
-        }
-      },
-      "interactivity": {
-        "detect_on": "canvas",
-        "events": {
-          "onhover": { "enable": true, "mode": "grab" },
-          "onclick": { "enable": true, "mode": "push" },
-          "resize": true
-        },
-        "modes": {
-          "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
-          "push": { "particles_nb": 4 }
-        }
-      },
-      "retina_detect": true
-    });
-  }
 });
 
- 
 if (typeof AOS !== "undefined") {
   // disable: AOS removes its hidden starting state, so content is visible without animation
   AOS.init({ once: true, disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches });
