@@ -66,7 +66,6 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
   <link rel="stylesheet" href="style.css">
@@ -82,10 +81,15 @@
         <nav class="main-nav" aria-label="Primary navigation">
           <div class="list-menu" id="list-menu">
             <span class="nav-indicator" aria-hidden="true"></span>
-            <a class="menu" href="#hero">About</a>
-            <a class="menu" href="#skills">Stack</a>
-            <a class="menu" href="#projects">Projects</a>
+            <a class="menu" href="#hero">Home</a>
+            <a class="menu" href="#services">Services</a>
+            <a class="menu" href="#projects">Work</a>
             <a class="menu" href="#footer">Contact</a>
+            <!-- Only in the full-screen menu on small screens -->
+            <div class="menu-foot">
+              <a href="mailto:oktxip@gmail.com" data-config-link="email"><span data-config-text="email">oktxip@gmail.com</span></a>
+              <a data-config-link="linkedin" hidden target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </nav>
 
@@ -103,118 +107,160 @@
       <main id="main">
         <section class="hero-section" id="hero">
           <div class="container">
-            <h1 class="greeting-item">Hello — I'm <span class="accent">Okta Pratama</span></h1>
+            <h1 class="greeting-item"><span class="line"><span>Hello — I'm</span></span> <span class="line accent"><span>Okta Pratama</span></span></h1>
             <div class="hero-details">
               <div class="meta">
                 <span class="role" data-config-text="role">Web, Mobile &amp; Desktop Developer</span>
                 <span class="sep hide-mobile" aria-hidden="true">•</span>
                 <span class="location-sm block-mobile" data-config-text="location">Probolinggo, Indonesia</span>
               </div>
-              <p class="lead">I build clean, fast, and accessible websites, Android apps, and desktop apps with Laravel, React, TypeScript, and Tauri, with attention to usability and detail.</p>
+              <p class="lead">I build clean, fast, and accessible websites, Android apps, and desktop apps<span class="lead-more"> with Laravel, React, TypeScript, and Tauri, with attention to usability and detail</span>.</p>
+              <div class="hero-actions">
+                <a class="project-btn" href="#projects">See my work</a>
+                <a class="project-btn project-btn--line" href="#footer">Contact me</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-device hero-device--tablet"><img src="screens/hero-fastune.webp" alt="Fastune Studio timeline with five audio tracks" width="1400" height="667"></div>
+              <div class="hero-device hero-device--phone"><img src="screens/hero-lazybreaker.webp" alt="Lazy Breaker task board on a phone" width="600" height="1298"></div>
             </div>
           </div>
         </section>
 
-        <section class="skills" id="skills">
-          <div class="container">
-            <h2 class="section-title">Tech Stack</h2>
-            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600">
-              <div class="sponsor-grid">
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-html5-plain"></i><span>HTML5</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-css3-plain"></i><span>CSS3</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-javascript-plain"></i><span>JavaScript</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-typescript-plain"></i><span>TypeScript</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-php-plain"></i><span>PHP</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-java-plain"></i><span>Java</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-sass-original"></i><span>Sass</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-nodejs-plain"></i><span>NodeJS</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-tailwindcss-original"></i><span>Tailwind</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-bootstrap-plain"></i><span>Bootstrap</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-git-plain"></i><span>Git</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-figma-plain"></i><span>Figma</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-webpack-plain"></i><span>Webpack</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-supabase-plain"></i><span>Supabase</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-postgresql-plain"></i><span>PostgreSQL</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-mysql-plain"></i><span>MySQL</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-vercel-original"></i><span>Vercel</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-laravel-original"></i><span>Laravel</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-react-original"></i><span>React</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-tauri-plain"></i><span>Tauri</span></div>
-              </div>
-            </div>
-
-            <h3 class="stack-subtitle">On Progress Mastering</h3>
-            <div class="sponsor-board" data-aos="fade-up" data-aos-duration="600">
-              <div class="sponsor-grid sponsor-grid-progress">
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-python-plain"></i><span>Python</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-nextjs-plain"></i><span>Next.js</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-unity-plain"></i><span>Unity</span></div>
-                <div class="sponsor-logo"><i aria-hidden="true" class="devicon-blender-original"></i><span>Blender</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
         <section class="services" id="services">
           <div class="container">
             <h2 class="section-title">What I Do</h2>
-            <div class="services-grid" data-aos="fade-up" data-aos-duration="800">
-              <div class="service-card">
-                <div class="service-icon" aria-hidden="true"><i class="devicon-html5-plain"></i></div>
-                <h3 class="service-title">Web Development</h3>
-                <p class="service-desc">Building responsive, dynamic, and interactive web applications using HTML, CSS, JavaScript, PHP, and Laravel.</p>
-              </div>
-              <div class="service-card">
-                <div class="service-icon" aria-hidden="true"><i class="devicon-android-plain"></i></div>
-                <h3 class="service-title">Mobile App Development</h3>
-                <p class="service-desc">Building Android apps, from interface to installable APK, using React, TypeScript, and Capacitor.</p>
-              </div>
-              <div class="service-card">
-                <div class="service-icon" aria-hidden="true"><i class="devicon-tauri-plain"></i></div>
-                <h3 class="service-title">Desktop App Development</h3>
-                <p class="service-desc">Building lightweight desktop apps for Windows using Tauri, React, TypeScript, and Rust.</p>
-              </div>
-              <div class="service-card">
-                <div class="service-icon" aria-hidden="true"><i class="devicon-figma-plain"></i></div>
-                <h3 class="service-title">UI/UX & Game Art</h3>
-                <p class="service-desc">Crafting beautiful, intuitive designs and game art to ensure a seamless and engaging user experience.</p>
-              </div>
-              <div class="service-card">
-                <div class="service-icon" aria-hidden="true"><i class="devicon-postgresql-plain"></i></div>
-                <h3 class="service-title">Database Management</h3>
-                <p class="service-desc">Designing and managing scalable database architecture using PostgreSQL, MySQL, and Supabase for robust backend solutions.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="services" id="work">
-          <div class="container">
-            <h2 class="section-title">Where I Work</h2>
-            <div class="services-grid" data-aos="fade-up" data-aos-duration="800">
-              <div class="service-card">
-                <img class="work-logo" src="velora-studio.svg" alt="" width="48" height="48">
-                <div>
-                  <h3 class="service-title">Velora Studio</h3>
-                  <p class="work-role">Founder</p>
-                </div>
-                <div class="service-desc">
-                  <p class="work-text">My own studio, designing and building websites, web apps, mobile apps, and desktop software for growing businesses.</p>
-                  <p class="work-status">The website is still under construction. <a href="https://www.velorastudio.web.id/" target="_blank" rel="noopener noreferrer">Take an early look <span aria-hidden="true">↗</span></a></p>
+            <!-- Wide screens: titles on the left switch the panel on the right. Small screens: accordion. -->
+            <div class="offers">
+              <div class="offer is-open">
+                <h3 class="offer-title"><button type="button" aria-expanded="true" aria-controls="offer-1"><span>Websites</span></button></h3>
+                <div class="offer-panel offer-panel--web" id="offer-1">
+                  <div class="offer-content">
+                    <p class="offer-desc">Building responsive, dynamic, and interactive web applications.</p>
+                    <ul class="tools" aria-label="Tools">
+                      <li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-html5-plain"></i>HTML5</li>
+                      <li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-css3-plain"></i>CSS3</li>
+                      <li class="tool" style="--i:2"><i aria-hidden="true" class="devicon-javascript-plain"></i>JavaScript</li>
+                      <li class="tool" style="--i:3"><i aria-hidden="true" class="devicon-typescript-plain"></i>TypeScript</li>
+                      <li class="tool" style="--i:4"><i aria-hidden="true" class="devicon-php-plain"></i>PHP</li>
+                      <li class="tool" style="--i:5"><i aria-hidden="true" class="devicon-laravel-original"></i>Laravel</li>
+                      <li class="tool" style="--i:6"><i aria-hidden="true" class="devicon-react-original"></i>React</li>
+                      <li class="tool" style="--i:7"><i aria-hidden="true" class="devicon-nodejs-plain"></i>NodeJS</li>
+                      <li class="tool" style="--i:8"><i aria-hidden="true" class="devicon-tailwindcss-original"></i>Tailwind</li>
+                      <li class="tool" style="--i:9"><i aria-hidden="true" class="devicon-bootstrap-plain"></i>Bootstrap</li>
+                      <li class="tool" style="--i:10"><i aria-hidden="true" class="devicon-sass-original"></i>Sass</li>
+                      <li class="tool" style="--i:11"><i aria-hidden="true" class="devicon-webpack-plain"></i>Webpack</li>
+                      <li class="tool" style="--i:12"><i aria-hidden="true" class="devicon-vercel-original"></i>Vercel</li>
+                    </ul>
+                    <div class="scene scene--web" aria-hidden="true"><div class="shot shot--window web-wide"><span class="shot-bar"><b></b><b></b><b></b></span><img src="screens/lazybreaker-today.webp" alt="" width="1500" height="938" loading="lazy"></div><div class="shot shot--phone web-narrow"><img src="screens/lazybreaker-phone.webp" alt="" width="488" height="1055" loading="lazy"></div></div>
+                  </div>
                 </div>
               </div>
+              <div class="offer">
+                <h3 class="offer-title"><button type="button" aria-expanded="false" aria-controls="offer-2"><span>Mobile Apps</span></button></h3>
+                <div class="offer-panel offer-panel--mobile" id="offer-2">
+                  <div class="offer-content">
+                    <p class="offer-desc">Building Android apps, from interface to installable APK.</p>
+                    <ul class="tools" aria-label="Tools">
+                      <li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-react-original"></i>React</li>
+                      <li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-typescript-plain"></i>TypeScript</li>
+                      <li class="tool" style="--i:3"><i aria-hidden="true" class="devicon-capacitor-plain"></i>Capacitor</li>
+                      <li class="tool" style="--i:4"><i aria-hidden="true" class="devicon-kotlin-plain"></i>Kotlin</li>
+                    </ul>
+                    <div class="scene scene--mobile" aria-hidden="true"><div class="shot shot--phone mob-back"><img src="screens/lazybreaker-phone.webp" alt="" width="488" height="1055" loading="lazy"></div><div class="shot shot--phone mob-front"><img src="screens/hero-lazybreaker.webp" alt="" width="600" height="1299" loading="lazy"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="offer">
+                <h3 class="offer-title"><button type="button" aria-expanded="false" aria-controls="offer-3"><span>Desktop Apps</span></button></h3>
+                <div class="offer-panel offer-panel--desktop" id="offer-3">
+                  <div class="offer-content">
+                    <p class="offer-desc">Building lightweight desktop apps for Windows.</p>
+                    <ul class="tools" aria-label="Tools">
+                      <li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-tauri-plain"></i>Tauri</li>
+                      <li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-react-original"></i>React</li>
+                      <li class="tool" style="--i:2"><i aria-hidden="true" class="devicon-typescript-plain"></i>TypeScript</li>
+                      <li class="tool" style="--i:3"><i aria-hidden="true" class="devicon-rust-original"></i>Rust</li>
+                    </ul>
+                    <div class="scene scene--desktop" aria-hidden="true"><div class="shot shot--window desk-back"><span class="shot-bar"><b></b><b></b><b></b></span><img src="screens/fastune-mixer.webp" alt="" width="900" height="417" loading="lazy"></div><div class="shot shot--window desk-front"><span class="shot-bar"><b></b><b></b><b></b></span><img src="screens/fastune-editor.webp" alt="" width="1500" height="938" loading="lazy"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="offer">
+                <h3 class="offer-title"><button type="button" aria-expanded="false" aria-controls="offer-4"><span>UI/UX Design</span></button></h3>
+                <div class="offer-panel offer-panel--design" id="offer-4">
+                  <div class="offer-content">
+                    <p class="offer-desc">Crafting beautiful, intuitive designs to ensure a seamless and engaging user experience.</p>
+                    <ul class="tools" aria-label="Tools">
+                      <li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-figma-plain"></i>Figma</li>
+                      <li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-photoshop-plain"></i>Photoshop</li>
+                    </ul>
+                    <div class="scene scene--design" aria-hidden="true"><div class="shot artboard"><img src="screens/lazybreaker-board.webp" alt="" width="1200" height="750" loading="lazy"><span class="select"><b></b><b></b><b></b><b></b></span></div><span class="swatches"><b></b><b></b><b></b><b></b></span><svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z"/></svg></div>
+                  </div>
+                </div>
+              </div>
+              <div class="offer">
+                <h3 class="offer-title"><button type="button" aria-expanded="false" aria-controls="offer-5"><span>Databases</span></button></h3>
+                <div class="offer-panel offer-panel--data" id="offer-5">
+                  <div class="offer-content">
+                    <p class="offer-desc">Designing and managing scalable database architecture for robust backend solutions.</p>
+                    <ul class="tools" aria-label="Tools">
+                      <li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-postgresql-plain"></i>PostgreSQL</li>
+                      <li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-mysql-plain"></i>MySQL</li>
+                      <li class="tool" style="--i:2"><i aria-hidden="true" class="devicon-supabase-plain"></i>Supabase</li>
+                    </ul>
+                    <div class="scene scene--data" aria-hidden="true"><svg class="db" viewBox="0 0 480 324"><path class="db-link" pathLength="1" style="--i:0" d="M180 128C250 128 230 82 300 82"/><path class="db-flow" pathLength="100" style="--i:0" d="M180 128C250 128 230 82 300 82"/><path class="db-link" pathLength="1" style="--i:1" d="M180 152C250 152 230 248 300 248"/><path class="db-flow" pathLength="100" style="--i:1" d="M180 152C250 152 230 248 300 248"/><g class="db-table" style="--i:0"><rect class="db-box" x="10" y="80" width="170" height="138" rx="9"/><path class="db-head" d="M10 110V89a9 9 0 0 1 9-9h152a9 9 0 0 1 9 9v21z"/><text class="db-name" x="24" y="100">projects</text><text class="db-col" x="24" y="132">id</text><text class="db-type" x="166" y="132">uuid</text><text class="db-col" x="24" y="156">user_id</text><text class="db-type" x="166" y="156">uuid</text><text class="db-col" x="24" y="180">title</text><text class="db-type" x="166" y="180">text</text><text class="db-col" x="24" y="204">created_at</text><text class="db-type" x="166" y="204">date</text></g><g class="db-table" style="--i:1"><rect class="db-box" x="300" y="10" width="170" height="114" rx="9"/><path class="db-head" d="M300 40V19a9 9 0 0 1 9-9h152a9 9 0 0 1 9 9v21z"/><text class="db-name" x="314" y="30">tasks</text><text class="db-col" x="314" y="62">id</text><text class="db-type" x="456" y="62">uuid</text><text class="db-col" x="314" y="86">project_id</text><text class="db-type" x="456" y="86">uuid</text><text class="db-col" x="314" y="110">done</text><text class="db-type" x="456" y="110">bool</text></g><g class="db-table" style="--i:2"><rect class="db-box" x="300" y="200" width="170" height="114" rx="9"/><path class="db-head" d="M300 230V209a9 9 0 0 1 9-9h152a9 9 0 0 1 9 9v21z"/><text class="db-name" x="314" y="220">users</text><text class="db-col" x="314" y="252">id</text><text class="db-type" x="456" y="252">uuid</text><text class="db-col" x="314" y="276">name</text><text class="db-type" x="456" y="276">text</text><text class="db-col" x="314" y="300">email</text><text class="db-type" x="456" y="300">text</text></g></svg></div>
+                  </div>
+                </div>
+              </div>
             </div>
+            <dl class="tool-rows">
+              <div><dt>Also in my toolbox</dt><dd><ul class="tools"><li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-java-plain"></i>Java</li><li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-git-plain"></i>Git</li></ul></dd></div>
+              <div><dt>Learning now</dt><dd><ul class="tools"><li class="tool" style="--i:0"><i aria-hidden="true" class="devicon-python-plain"></i>Python</li><li class="tool" style="--i:1"><i aria-hidden="true" class="devicon-nextjs-plain"></i>Next.js</li><li class="tool" style="--i:2"><i aria-hidden="true" class="devicon-unity-plain"></i>Unity</li><li class="tool" style="--i:3"><i aria-hidden="true" class="devicon-blender-original"></i>Blender</li></ul></dd></div>
+            </dl>
           </div>
         </section>
 
         <section class="projects" id="projects">
           <div class="container">
-            <h2 class="section-title">Featured Work</h2>
-            <div class="project-filters" role="group" aria-label="Filter projects by category" data-aos="fade-up">
+            <h2 class="section-title">Work</h2>
+            <div class="workplace">
+              <div class="lanyard">
+                <div class="lanyard-strap" aria-hidden="true">Velora Studio &nbsp; Velora Studio &nbsp; Velora Studio</div>
+                <div class="lanyard-clip" aria-hidden="true"></div>
+                <!-- Drag to swing, click to turn it over -->
+                <div class="staff-badge" role="button" tabindex="0" aria-pressed="false" aria-label="Turn over my staff badge to see my photo">
+                  <div class="badge-card">
+                    <div class="badge-face">
+                      <div class="badge-top"><svg class="badge-logo" viewBox="150 168 340 322"><path d="M153 171L192 173C228 176 244 190 258 215L360 413L318 487Z"/><path d="M487 171L448 173C412 176 396 190 382 214L334 307L372 386Z"/></svg>
+                        <svg class="badge-turn" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
+                      </div>
+                      <div class="badge-body">
+                        <span class="badge-name">Okta Pratama</span>
+                        <div class="badge-row"><b>Founder</b><span>Velora Studio</span></div>
+                      </div>
+                    </div>
+                    <div class="badge-face badge-face--back">
+                      <img src="screens/okta.webp" alt="" width="800" height="1200" draggable="false">
+                      <div class="badge-body">
+                        <span class="badge-name">Okta Pratama</span>
+                        <div class="badge-row"><span>Web, Mobile &amp; Desktop Developer</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="stack-subtitle">Where I work</h3>
+              <p class="workplace-text">I’m the founder of Velora Studio, designing and building websites, web apps, mobile apps, and desktop software for growing businesses.</p>
+              <p class="workplace-status">The website is still under construction</p>
+              <a class="project-btn project-btn--line" href="https://www.velorastudio.web.id/" target="_blank" rel="noopener noreferrer">Take an early look <span aria-hidden="true">↗</span></a>
+            </div>
+            <h3 class="stack-subtitle">Selected Projects</h3>
+            <div class="project-filters" role="group" aria-label="Filter projects by category">
               <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">App</button>
+              <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">Apps</button>
               <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
               <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
-              <button type="button" class="filter-btn" data-filter="project" aria-pressed="false">Project</button>
               <button type="button" class="filter-btn" data-filter="learn" aria-pressed="false">Learn</button>
             </div>
             <div class="projects-grid" id="projects-container">
@@ -230,11 +276,24 @@
       </main>
 
       <footer class="footer-modern" id="footer">
+        <div class="signature" aria-hidden="true">Okta Pratama</div>
         <div class="container">
-          <div class="footer-content" data-aos="fade-up" data-aos-duration="800">
-            <h2 class="footer-heading">Let's work together.</h2>
+          <div class="footer-content">
+            <h2 class="footer-heading">
+              <span class="word"><span>Let’s</span></span> <span class="word"><span style="--d:90ms">build</span></span><br>
+              <span class="word"><span style="--d:180ms">your</span></span> <span class="word"><span style="--d:270ms"><span class="need-word" id="need-word"><span>idea.</span></span></span></span>
+            </h2>
+            <!-- Picking one changes the heading, the email, and the order form -->
+            <div class="needs" role="group" aria-label="What do you need?">
+              <button type="button" class="need" data-word="website" data-tint="#c9d8e4" aria-pressed="false">Website</button>
+              <button type="button" class="need" data-word="mobile app" data-tint="#dde3c8" aria-pressed="false">Mobile app</button>
+              <button type="button" class="need" data-word="desktop app" data-tint="#cdcbe0" aria-pressed="false">Desktop app</button>
+              <button type="button" class="need" data-word="design" data-tint="#ecd3c6" aria-pressed="false">UI/UX design</button>
+              <button type="button" class="need" data-word="database" data-tint="#c6ddd3" aria-pressed="false">Database</button>
+            </div>
             <div class="footer-contact">
               <p class="footer-sub">I'm always open to discussing web, mobile, and desktop projects, creative ideas, or opportunities to be part of your vision.</p>
+              <a class="write-btn" id="write-btn" href="mailto:oktxip@gmail.com"><span id="write-label">Email me about your idea</span> <span aria-hidden="true">↗</span></a>
               <div class="footer-email">
                 <a href="mailto:oktxip@gmail.com" data-config-link="email" class="email-link"><span data-config-text="email">oktxip@gmail.com</span></a>
                 <button type="button" id="copy-email" class="copy-btn" hidden><span aria-live="polite">Copy</span><span class="sr-only"> email address</span></button>
@@ -285,7 +344,6 @@
 
       
 
-      <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
       <script src="config.js"></script>
       <script src="projects.js"></script>
