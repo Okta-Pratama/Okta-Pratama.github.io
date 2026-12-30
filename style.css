@@ -468,7 +468,7 @@ button {
   border-radius: 3.6cqw;
   transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px))
     perspective(180cqw) rotateX(calc(var(--py, 0) * -5deg)) rotateY(calc(-9deg + var(--px, 0) * 7deg)) rotate(-7deg);
-  animation: device-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
+  animation: device-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards, hover-idle 5.6s ease-in-out 2s infinite;
 }
 
 .hero-device--tablet img {
@@ -486,11 +486,19 @@ button {
   border-radius: 4.8cqw;
   transform: translate(calc(var(--px, 0) * -38px), calc(var(--py, 0) * -26px))
     perspective(180cqw) rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 10deg)) rotate(6deg);
-  animation: device-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;
+  --lift: -2.4cqw;
+  --tip: -1.2deg;
+  animation: device-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards, hover-idle 4.4s ease-in-out 2.2s infinite;
 }
 
 .hero-device--phone img {
   border-radius: 3.8cqw;
+}
+
+/* Floats like a dropped item in a game: slowly up and down with a slight turn */
+@keyframes hover-idle {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 var(--lift, -1.3cqw); rotate: var(--tip, 0.5deg); }
 }
 
 @keyframes device-in {
@@ -858,6 +866,10 @@ button {
   to { stroke-dashoffset: 0; }
 }
 
+@keyframes offer-progress {
+  from { transform: scaleX(0); }
+}
+
 /* Entrances, each time a service opens */
 .offer.is-open .offer-desc {
   animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -943,6 +955,27 @@ button {
 
   .offer.is-open .offer-title span {
     transform: translateX(0.3em);
+  }
+
+  /* While nobody touches it, this line fills up and then the next service opens (script.js) */
+  .offer-title button {
+    position: relative;
+  }
+
+  .offers.is-auto .offer.is-open .offer-title button::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--text);
+    transform-origin: 0 0;
+    animation: offer-progress 5s linear backwards;
+  }
+
+  .offers.is-auto:is(:hover, :has(:focus-visible)) .offer.is-open .offer-title button::before {
+    animation-play-state: paused;
   }
 
   .offer-panel {
@@ -1328,6 +1361,49 @@ button {
   pointer-events: none;
 }
 
+/* Another "visitor" who plays with the badge until the real one arrives */
+.ghost {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ghost.is-on {
+  opacity: 1;
+}
+
+.ghost svg {
+  display: block;
+  width: 1.7rem;
+  fill: #ef233c;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transform-origin: 20% 10%;
+  transition: transform 0.2s ease;
+}
+
+.ghost.is-holding svg {
+  transform: scale(0.82);
+}
+
+.ghost span {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.2rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.2rem 0.8rem 0.8rem;
+  background: #ef233c;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .projects .workplace + .stack-subtitle {
   margin-top: clamp(4rem, 8vw, 7rem);
 }
@@ -1577,6 +1653,39 @@ button {
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  width: 100%;
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.7rem;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .project-status {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.project-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
 }
 
 .project-subtitle {

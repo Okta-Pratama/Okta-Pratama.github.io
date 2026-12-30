@@ -5,6 +5,7 @@
  *   title        Project name
  *   subtitle     Short tagline shown above the description (optional)
  *   description  1–2 sentences about the project
+ *   status       Small label next to the name, e.g. "In development". Leave out when released.
  *   category     Array of filter tags: "web", "app", "games", "learn"
  *                (a filter tab is hidden automatically when no project uses it)
  *   tech         Array of technologies
@@ -25,6 +26,7 @@ const projectsData = [
     "title": "Fastune Studio",
     "subtitle": "Desktop Digital Audio Workstation",
     "description": "A desktop app for making music: record and edit audio, write MIDI with built-in instruments, add effects, mix, and export to WAV or MP3.",
+    "status": "In development",
     "category": ["app"],
     "image": "",
     "tech": ["Tauri", "React", "TypeScript", "Rust"],
@@ -41,6 +43,7 @@ const projectsData = [
     "title": "Lazy Breaker",
     "subtitle": "Beat Procrastination, Earn Your Free Time",
     "description": "A productivity app for Android, Windows, and web that combines schedules, task boards, focus timers, and reading. The more productive you are, the more leisure time you earn.",
+    "status": "In development",
     "category": ["app", "web"],
     "image": "",
     "tech": ["React", "TypeScript", "Tauri", "Capacitor", "Supabase"],
@@ -57,6 +60,7 @@ const projectsData = [
     "title": "Command Protocol",
     "subtitle": "2D Game with Command Protocol Mechanics",
     "description": "Coming soon.",
+    "status": "In development",
     "category": ["games"],
     "image": "",
     "tech": ["Godot"],
@@ -68,6 +72,7 @@ const projectsData = [
     "title": "101",
     "subtitle": "101 Mini Games in One Place",
     "description": "Coming soon.",
+    "status": "In development",
     "category": ["web", "games"],
     "image": "",
     "tech": ["HTML", "JavaScript", "Supabase", "PostgreSQL", "CSS"],

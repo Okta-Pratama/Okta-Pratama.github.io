@@ -289,6 +289,20 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.style.removeProperty("--py");
     });
   });
+  // Left alone, the wide layout moves on by itself. The timing is the CSS progress line,
+  // which pauses under the pointer. The accordion stays put: it would push the page around.
+  const offerList = document.querySelector(".offers");
+  if (offerList && "IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(entries => {
+      offerList.classList.toggle("is-auto", entries[entries.length - 1].isIntersecting);
+    }, { threshold: 0.5 }).observe(offerList);
+    offerList.addEventListener("animationend", e => {
+      if (e.animationName !== "offer-progress") return;
+      openOffer(offers[(offers.findIndex(o => o.classList.contains("is-open")) + 1) % offers.length]);
+    });
+  }
+
   // The wide layout always shows a panel
   wideOffers.addEventListener("change", () => {
     if (wideOffers.matches && !offers.some(o => o.classList.contains("is-open"))) openOffer(offers[0]);
@@ -524,6 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wake();
     });
     badge.addEventListener("pointermove", e => {
+      if (drag && drag.ghost) return;
       if (drag) {
         drag.target = Math.max(-MAX, Math.min(MAX, pointerAngle(e) + drag.offset));
       } else if (e.pointerType === "mouse") {
@@ -533,6 +548,92 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(type =>
       badge.addEventListener(type, () => { drag = null; }));
+
+    // The ghost cursor swings the badge now and then, and steps aside for a real visitor
+    const ghost = document.querySelector(".ghost");
+    const wide = window.matchMedia("(min-width: 768px)");
+    let run = 0, timer = 0, visible = false, busy = false, turns = 0;
+    let at = null; // ghost position, measured from where the strap hangs
+    const place = (x, y) => {
+      at = [x, y];
+      ghost.style.transform = `translate(${(lanyard.offsetLeft + lanyard.offsetWidth / 2 + x).toFixed(1)}px, ${(lanyard.offsetTop + y).toFixed(1)}px)`;
+    };
+    // Beside the badge, or below it where there is no room
+    const restSpot = () => wide.matches
+      ? [-lanyard.offsetWidth / 2 - 92, lanyard.offsetHeight - 120]
+      : [lanyard.offsetWidth * 0.2, lanyard.offsetHeight + 14];
+    const grip = [lanyard.offsetWidth * 0.12, lanyard.offsetHeight - badge.offsetHeight * 0.42];
+    const onBadge = () => {
+      const a = angle * Math.PI / 180;
+      return [grip[0] * Math.cos(a) - grip[1] * Math.sin(a), grip[0] * Math.sin(a) + grip[1] * Math.cos(a)];
+    };
+    // Resolves false when something newer took over
+    const tween = (id, ms, paint) => new Promise(done => {
+      const start = performance.now();
+      const tick = now => {
+        if (id !== run) return done(false);
+        const t = Math.min(Math.max(now - start, 0) / ms, 1);
+        paint(t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        if (t < 1) requestAnimationFrame(tick); else done(true);
+      };
+      requestAnimationFrame(tick);
+    });
+    const glide = (id, ms, goal) => {
+      const from = at;
+      return tween(id, ms, t => {
+        const to = goal();
+        place(from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t);
+      });
+    };
+    const swingTo = (id, ms, goal) => {
+      const from = drag.target;
+      return tween(id, ms, t => {
+        drag.target = from + (goal - from) * t;
+        place(...onBadge());
+      });
+    };
+    const play = async () => {
+      const id = ++run;
+      if (!at) place(...restSpot());
+      ghost.classList.add("is-on");
+      if (!await glide(id, 1000, onBadge)) return;
+      ghost.classList.add("is-holding");
+      turns++;
+      if (turns % 3 === 0) {
+        // Every third time it turns the badge over instead
+        turnBadge();
+        if (!await tween(id, 350, () => {})) return;
+      } else {
+        const side = turns % 2 ? 1 : -1;
+        const reach = wide.matches ? 13 : 7; // degrees; the badge stays on screen on phones
+        drag = { target: angle, ghost: true };
+        wake();
+        if (!await swingTo(id, 800, reach * side)) return;
+        if (!await swingTo(id, 1000, -0.7 * reach * side)) return;
+        drag = null;
+      }
+      ghost.classList.remove("is-holding");
+      if (!await glide(id, 1000, restSpot)) return;
+      schedule(2600);
+    };
+    const schedule = ms => {
+      clearTimeout(timer);
+      if (visible && !busy) timer = setTimeout(play, ms);
+    };
+    const stepAside = () => {
+      clearTimeout(timer);
+      const id = ++run;
+      if (drag && drag.ghost) drag = null;
+      ghost.classList.remove("is-holding");
+      if (at) glide(id, 450, restSpot);
+    };
+    const takeOver = () => { busy = true; stepAside(); };
+    const giveBack = ms => { busy = false; schedule(ms); };
+    badge.addEventListener("pointerenter", takeOver);
+    badge.addEventListener("pointerleave", e => giveBack(e.pointerType === "mouse" ? 2500 : 5000));
+    badge.addEventListener("focus", () => { if (badge.matches(":focus-visible")) takeOver(); });
+    badge.addEventListener("blur", () => giveBack(2500));
+    window.addEventListener("resize", () => { stepAside(); schedule(2500); });
 
     lanyard.style.visibility = "hidden";
     const observer = new IntersectionObserver(entries => {
@@ -546,6 +647,12 @@ document.addEventListener("DOMContentLoaded", () => {
       angle = 15;
       draw();
       wake();
+      new IntersectionObserver(seen => {
+        const now = seen[seen.length - 1].isIntersecting;
+        if (now === visible) return;
+        visible = now;
+        if (visible) schedule(3800); else stepAside();
+      }, { threshold: 0.4 }).observe(badge);
       if (!badge.querySelector("img")) return;
       // Arrives photo first, then turns to the front by itself unless someone is handling it
       turnBadge(true);
@@ -689,7 +796,10 @@ document.addEventListener("DOMContentLoaded", () => {
     card.appendChild(figure);
 
     const body = createEl("div", "project-body");
-    body.appendChild(createEl("h3", "project-title", proj.title));
+    const head = createEl("div", "project-head");
+    head.appendChild(createEl("h3", "project-title", proj.title));
+    if (isSet(proj.status)) head.appendChild(createEl("span", "project-status", proj.status));
+    body.appendChild(head);
     if (isSet(proj.subtitle)) body.appendChild(createEl("div", "project-subtitle", proj.subtitle));
     if (isSet(proj.description)) body.appendChild(createEl("p", "project-desc", proj.description));
 
