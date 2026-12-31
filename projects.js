@@ -43,7 +43,6 @@ const projectsData = [
     "title": "Lazy Breaker",
     "subtitle": "Beat Procrastination, Earn Your Free Time",
     "description": "A productivity app for Android, Windows, and web that combines schedules, task boards, focus timers, and reading. The more productive you are, the more leisure time you earn.",
-    "status": "In development",
     "category": ["app", "web"],
     "image": "",
     "tech": ["React", "TypeScript", "Tauri", "Capacitor", "Supabase"],
